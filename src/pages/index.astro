@@ -1,11 +1,35 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import Layout from "../layouts/Layout.astro";
+import Hero from "../components/Hero.svelte";
+import ProblemSwitcher from "../components/ProblemSwitcher.svelte";
+import SubjectCards from "../components/SubjectCards.svelte";
+import SocialProof from "../components/SocialProof.svelte";
+import WaitlistForm from "../components/WaitlistForm.svelte";
 ---
 
-<Layout>
-	<Welcome />
+<Layout title="Kurama - Ton BAC dans la poche">
+	<main class="flex flex-col gap-16 pb-20">
+		<nav
+			class="fixed top-0 w-full z-50 bg-kurama-bg/80 backdrop-blur-md border-b border-white/10"
+		>
+			<div class="max-w-md mx-auto px-6 h-16 flex items-center justify-between">
+				<span class="font-bold text-xl tracking-tight">KURAMA 🦊</span>
+				<a href="#waitlist" class="text-sm font-semibold text-kurama-orange"
+					>S'inscrire</a
+				>
+			</div>
+		</nav>
+
+		<Hero client:load />
+
+		<ProblemSwitcher client:visible />
+
+		<SubjectCards client:visible />
+
+		<SocialProof client:visible />
+
+		<div id="waitlist">
+			<WaitlistForm client:visible />
+		</div>
+	</main>
 </Layout>

@@ -1,0 +1,10 @@
+@import "tailwindcss";
+
+@theme {
+  --color-kurama-bg: #121212;
+  --color-kurama-card: #1E1E1E;
+  --color-kurama-orange: #FF6B00;
+  --color-kurama-green: #25D366;
+  
+  --font-family-sans: 'Inter', sans-serif;
+}
