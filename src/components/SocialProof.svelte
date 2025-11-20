@@ -20,9 +20,20 @@
     </span>
   </div>
 
-  <div class="bg-[#0b141a] rounded-xl p-4 border border-white/5 space-y-6 relative overflow-hidden">
+  <div class="relative mx-auto border-gray-800 bg-gray-800 border-[8px] rounded-[2.5rem] h-[500px] w-full max-w-[320px] shadow-xl">
+    <div class="w-[80px] h-[18px] bg-gray-800 top-0 rounded-b-[1rem] left-1/2 -translate-x-1/2 absolute z-20"></div>
+    
+    <div class="h-full w-full bg-[#0b141a] rounded-[2rem] overflow-hidden relative">
+      <div class="bg-[#1f2c34] p-3 pt-8 flex items-center gap-3 border-b border-white/5">
+        <div class="w-8 h-8 rounded-full bg-kurama-green/20 flex items-center justify-center text-xs">🦊</div>
+        <div>
+          <p class="text-xs font-bold text-white">Groupe Kurama 🇨🇮</p>
+          <p class="text-[10px] text-gray-400">2,405 membres</p>
+        </div>
+      </div>
 
-    <div class="chat-bubble group flex gap-3 opacity-0 cursor-default">
+      <div class="p-3 space-y-4 overflow-y-auto h-[380px] pb-10">
+        <div class="chat-bubble group flex gap-3 opacity-0 cursor-default">
       <div class="relative shrink-0">
         <div class="w-10 h-10 rounded-full bg-purple-600 flex items-center justify-center text-xs font-bold text-white border-2 border-[#0b141a]">
           AD
@@ -80,8 +91,14 @@
         </p>
         <span class="text-[10px] text-gray-400 block text-right mt-1">19:45</span>
       </div>
-    </div>
+        </div>
+      </div>
 
+      <div class="absolute bottom-0 w-full bg-[#1f2c34] p-2 flex gap-2 items-center">
+        <div class="w-6 h-6 rounded-full bg-gray-600/50"></div>
+        <div class="h-6 flex-1 rounded-full bg-gray-600/20"></div>
+      </div>
+    </div>
   </div>
 
   <div class="mt-6 text-center">

@@ -20,9 +20,29 @@ const { title } = Astro.props;
 			href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap"
 			rel="stylesheet"
 		/>
+		
+		<!-- Open Graph / WhatsApp Preview -->
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content={Astro.url.href} />
+		<meta property="og:title" content="Kurama - L'app de révision ultime 🇨🇮" />
+		<meta property="og:description" content="Rejoins le Dojo. Déjà 2000+ élèves révisent leur BAC et BEPC ici." />
+		<meta property="og:image" content={new URL('/og-image.jpg', Astro.url).href} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		
+		<!-- Twitter Card -->
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content="Kurama - L'app de révision ultime 🇨🇮" />
+		<meta name="twitter:description" content="Rejoins le Dojo. Déjà 2000+ élèves révisent leur BAC et BEPC ici." />
+		<meta name="twitter:image" content={new URL('/og-image.jpg', Astro.url).href} />
+		
 		<title>{title}</title>
 	</head>
-	<body class="bg-kurama-bg text-white antialiased overflow-x-hidden">
+	<body class="bg-kurama-bg text-white antialiased overflow-x-hidden relative">
+		<div class="bg-grid"></div>
+		<div class="bg-noise"></div>
+		<div class="orb w-64 h-64 bg-kurama-orange/20 top-[-50px] left-[-50px]"></div>
+		<div class="orb w-80 h-80 bg-purple-600/20 bottom-[10%] right-[-50px]"></div>
 		<slot />
 	</body>
 </html>

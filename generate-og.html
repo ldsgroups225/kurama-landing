@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <title>Kurama OG Image Generator</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@600;800&display=swap');
+
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #000;
+      padding: 20px;
+    }
+
+    .og-container {
+      width: 1200px;
+      height: 630px;
+      background-color: #0a0a0a;
+      position: relative;
+      overflow: hidden;
+      font-family: 'Inter', sans-serif;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Fond sophistiqué */
+    .bg-grid {
+      position: absolute;
+      inset: 0;
+      background-size: 60px 60px;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+      mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+      -webkit-mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+    }
+
+    .orb-orange {
+      width: 500px;
+      height: 500px;
+      background: #FF6B00;
+      opacity: 0.2;
+      top: -200px;
+      left: -100px;
+    }
+
+    .orb-purple {
+      width: 600px;
+      height: 600px;
+      background: #7C3AED;
+      opacity: 0.15;
+      bottom: -200px;
+      right: -100px;
+    }
+
+    /* Contenu */
+    .content {
+      z-index: 10;
+      text-align: center;
+    }
+
+    .logo-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 12px 30px;
+      border-radius: 100px;
+      margin-bottom: 40px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .fox {
+      font-size: 32px;
+    }
+
+    .brand {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+
+    h1 {
+      font-size: 86px;
+      line-height: 1.1;
+      font-weight: 800;
+      margin: 0 0 30px 0;
+      text-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .highlight {
+      color: #FF6B00;
+    }
+
+    .badges {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    .badge {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 107, 0, 0.1);
+      border: 1px solid rgba(255, 107, 0, 0.3);
+      color: #FF6B00;
+      padding: 10px 20px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 20px;
+    }
+
+    .badge-white {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ccc;
+    }
+
+    .flag {
+      font-size: 24px;
+    }
+
+    .instructions {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: rgba(0, 0, 0, 0.9);
+      border: 1px solid rgba(255, 107, 0, 0.3);
+      padding: 20px;
+      border-radius: 12px;
+      max-width: 300px;
+      font-family: 'Inter', sans-serif;
+      color: white;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .instructions h3 {
+      margin: 0 0 10px 0;
+      color: #FF6B00;
+      font-size: 16px;
+    }
+
+    .instructions ol {
+      margin: 10px 0;
+      padding-left: 20px;
+    }
+
+    .instructions li {
+      margin: 5px 0;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="instructions">
+    <h3>📸 Instructions</h3>
+    <ol>
+      <li>Faire un screenshot de la zone centrale</li>
+      <li>Ou utiliser l'extension "Full Page Screen Capture"</li>
+      <li>Redimensionner en 1200x630px</li>
+      <li>Sauvegarder en <code>public/og-image.jpg</code></li>
+      <li>Qualité JPG: 85%</li>
+    </ol>
+    <p style="margin-top: 15px; padding-top: 15px; border-top: 1px solid rgba(255,255,255,0.1);">
+      <strong>Outils recommandés:</strong><br>
+      • Photopea.com (gratuit)<br>
+      • Figma<br>
+      • ImageMagick
+    </p>
+  </div>
+
+  <div class="og-container">
+    <div class="bg-grid"></div>
+    <div class="orb orb-orange"></div>
+    <div class="orb orb-purple"></div>
+
+    <div class="content">
+      <div class="logo-pill">
+        <span class="fox">🦊</span>
+        <span class="brand">KURAMA</span>
+      </div>
+
+      <h1>
+        Ton Examen.<br>
+        <span class="highlight">Dans ta poche.</span>
+      </h1>
+
+      <div class="badges">
+        <div class="badge">
+          <span>⚡</span> Apprendre en jouant
+        </div>
+        <div class="badge badge-white">
+          <span class="flag">🇨🇮</span> Programme Ivoirien
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+
+</html>
