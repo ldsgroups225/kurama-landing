@@ -1,17 +1,20 @@
 // @ts-check
-import { defineConfig } from 'astro/config';
+import { defineConfig } from "astro/config";
 
-import svelte from '@astrojs/svelte';
-import tailwindcss from '@tailwindcss/vite';
+import svelte from "@astrojs/svelte";
+import tailwindcss from "@tailwindcss/vite";
+import vercel from "@astrojs/vercel/serverless";
 
 // https://astro.build/config
 export default defineConfig({
+  output: "server",
+  adapter: vercel({}),
   integrations: [svelte()],
 
   vite: {
     plugins: [tailwindcss()],
     ssr: {
-      external: ['@prisma/client', '@prisma/adapter-pg', 'postgres']
-    }
-  }
+      external: ["@prisma/client", "@prisma/adapter-pg", "postgres"],
+    },
+  },
 });

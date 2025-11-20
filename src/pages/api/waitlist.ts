@@ -1,26 +1,26 @@
-import type { APIRoute } from 'astro';
-import { getPrismaClient } from '../../lib/database';
+import type { APIRoute } from "astro";
+import { getPrismaClient } from "../../lib/database";
 
 export const prerender = false;
 
 export const POST: APIRoute = async ({ request }) => {
-  console.log('[Waitlist API] Request received');
+  console.log("[Waitlist API] Request received");
   try {
     const body = await request.json();
     const { email, classLevel } = body;
-    console.log('[Waitlist API] Data:', { email, classLevel });
+    console.log("[Waitlist API] Data:", { email, classLevel });
 
     // Validation
     if (!email || !classLevel) {
       return new Response(
         JSON.stringify({
           success: false,
-          error: 'Email et classe sont requis'
+          error: "Email et classe sont requis",
         }),
         {
           status: 400,
-          headers: { 'Content-Type': 'application/json' }
-        }
+          headers: { "Content-Type": "application/json" },
+        },
       );
     }
 
@@ -32,34 +32,36 @@ export const POST: APIRoute = async ({ request }) => {
       return new Response(
         JSON.stringify({
           success: false,
-          error: 'Email ou numéro WhatsApp invalide'
+          error: "Email ou numéro WhatsApp invalide",
         }),
         {
           status: 400,
-          headers: { 'Content-Type': 'application/json' }
-        }
+          headers: { "Content-Type": "application/json" },
+        },
       );
     }
 
     // Valid class levels
-    const validClasses = ['3ème', '2nde', '1ère', 'Tle'];
+    const validClasses = ["3ème", "2nde", "1ère", "Tle"];
     if (!validClasses.includes(classLevel)) {
       return new Response(
         JSON.stringify({
           success: false,
-          error: 'Classe invalide'
+          error: "Classe invalide",
         }),
         {
           status: 400,
-          headers: { 'Content-Type': 'application/json' }
-        }
+          headers: { "Content-Type": "application/json" },
+        },
       );
     }
 
-    // Save to database
+    // Save to database (use upsert to handle duplicates gracefully)
     const client = getPrismaClient();
-    const waitlistEntry = await client.waitlist.create({
-      data: {
+    const waitlistEntry = await client.waitlist.upsert({
+      where: { email: email },
+      update: { classLevel }, // Update class if they subscribe again
+      create: {
         email,
         classLevel,
       },
@@ -68,44 +70,43 @@ export const POST: APIRoute = async ({ request }) => {
     return new Response(
       JSON.stringify({
         success: true,
-        data: waitlistEntry
+        data: waitlistEntry,
       }),
       {
         status: 201,
-        headers: { 'Content-Type': 'application/json' }
-      }
+        headers: { "Content-Type": "application/json" },
+      },
     );
-
   } catch (error: any) {
     // Handle unique constraint violation (duplicate email)
-    if (error.code === 'P2002') {
+    if (error.code === "P2002") {
       return new Response(
         JSON.stringify({
           success: false,
-          error: 'Cet email est déjà inscrit!'
+          error: "Cet email est déjà inscrit!",
         }),
         {
           status: 409,
-          headers: { 'Content-Type': 'application/json' }
-        }
+          headers: { "Content-Type": "application/json" },
+        },
       );
     }
 
-    console.error('Waitlist API error:', error);
-    console.error('Error details:', {
+    console.error("Waitlist API error:", error);
+    console.error("Error details:", {
       message: error.message,
       code: error.code,
-      stack: error.stack
+      stack: error.stack,
     });
     return new Response(
       JSON.stringify({
         success: false,
-        error: 'Une erreur est survenue. Réessaye!'
+        error: "Une erreur est survenue. Réessaye!",
       }),
       {
         status: 500,
-        headers: { 'Content-Type': 'application/json' }
-      }
+        headers: { "Content-Type": "application/json" },
+      },
     );
   }
 };

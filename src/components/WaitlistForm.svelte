@@ -24,7 +24,7 @@
 
         const data = await response.json();
 
-        if (data.success) {
+        if (response.ok && data.success) {
           submitted = true;
         } else {
           error = data.error || "Une erreur est survenue";
